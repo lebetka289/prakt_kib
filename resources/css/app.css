@@ -1,0 +1,129 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+body {
+    font-family: var(--font-sans);
+    background: #f4f8f8;
+    color: #0f172a;
+}
+
+.kiber-shell {
+    @apply min-h-screen;
+}
+
+.kiber-card {
+    @apply rounded-2xl border border-slate-200 bg-white shadow-[0_8px_30px_rgba(15,23,42,0.08)];
+}
+
+.kiber-input {
+    @apply w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-slate-800 placeholder:text-slate-400 focus:border-teal-400 focus:outline-none focus:ring-2 focus:ring-teal-300/50;
+}
+
+.kiber-btn {
+    @apply inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-teal-500 to-cyan-500 px-4 py-2.5 font-semibold text-white shadow-md transition hover:from-teal-400 hover:to-cyan-400;
+}
+
+.kiber-btn-ghost {
+    @apply inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-teal-400 hover:text-slate-900;
+}
+
+.kiber-sidebar {
+    @apply hidden w-72 shrink-0 border-r border-teal-200 bg-gradient-to-b from-teal-500 to-cyan-500 p-5 text-white shadow-xl lg:block;
+}
+
+.kiber-burger {
+    @apply inline-flex h-10 w-10 shrink-0 flex-col items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white transition hover:border-teal-400;
+}
+
+.kiber-burger span {
+    @apply block h-0.5 w-5 rounded-full bg-slate-700;
+}
+
+.kiber-mobile-backdrop {
+    @apply pointer-events-none fixed inset-0 z-40 bg-slate-950/40 opacity-0 transition;
+}
+
+.kiber-mobile-drawer {
+    @apply pointer-events-none fixed left-0 top-0 z-50 h-screen w-[86vw] max-w-[22rem] -translate-x-full border-r border-teal-200 bg-gradient-to-b from-teal-500 to-cyan-500 p-5 opacity-0 shadow-2xl shadow-slate-900/40 transition;
+}
+
+body.mobile-nav-open .kiber-mobile-backdrop {
+    @apply pointer-events-auto opacity-100;
+}
+
+body.mobile-nav-open .kiber-mobile-drawer {
+    @apply pointer-events-auto translate-x-0 opacity-100;
+}
+
+.kiber-nav-link {
+    @apply flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-semibold text-white/90 transition hover:bg-white/20 hover:text-white;
+}
+
+.kiber-nav-link-active {
+    @apply bg-white/30 text-white ring-1 ring-white/50;
+}
+
+.kiber-nav-icon {
+    @apply inline-flex h-6 w-6 items-center justify-center rounded-md border border-white/35 bg-white/10 text-[10px] font-black text-white;
+}
+
+.kiber-pill {
+    @apply rounded-full border border-teal-300 bg-teal-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-teal-700;
+}
+
+.kiber-grid-bg {
+    background-image:
+        linear-gradient(rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+    background-size: 44px 44px;
+}
+
+.kiber-grid-fade {
+    mask-image: radial-gradient(ellipse at top, black 0%, transparent 80%);
+}
+
+.kiber-filter-bar {
+    @apply flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/90 px-3 py-2;
+}
+
+.kiber-filter-input {
+    @apply min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-500 focus:border-teal-400 focus:outline-none focus:ring-2 focus:ring-teal-300/50;
+}
+
+.kiber-inset-card {
+    @apply rounded-xl border border-slate-200 bg-slate-50 text-slate-800;
+}
+
+.kiber-toast-host {
+    @apply pointer-events-none fixed bottom-4 right-4 z-[120] flex max-w-sm flex-col gap-2;
+}
+
+.kiber-toast {
+    @apply pointer-events-auto translate-y-2 opacity-0 shadow-lg transition duration-200;
+    @apply rounded-xl border px-4 py-3 text-sm font-medium;
+}
+
+.kiber-toast--visible {
+    @apply translate-y-0 opacity-100;
+}
+
+.kiber-toast--success {
+    @apply border-emerald-200 bg-emerald-50 text-emerald-900;
+}
+
+.kiber-toast--error {
+    @apply border-rose-200 bg-rose-50 text-rose-900;
+}
+
+[data-manager-child-select].is-selected {
+    @apply border-teal-400 ring-2 ring-teal-200;
+}
