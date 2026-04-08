@@ -1,0 +1,292 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+body {
+    font-family: var(--font-sans);
+    background:
+        radial-gradient(circle at 12% 10%, rgba(244, 207, 19, 0.2), transparent 32%),
+        radial-gradient(circle at 88% 18%, rgba(25, 196, 192, 0.3), transparent 34%),
+        linear-gradient(180deg, #b8f1ef 0%, #e8fbfb 42%, #f4fffe 100%);
+    color: #073b4c;
+}
+
+.kiber-shell {
+    @apply min-h-screen;
+}
+
+.kiber-card {
+    @apply rounded-[1.8rem] border border-[#0ea5a4]/25 bg-white/92 shadow-[0_14px_38px_rgba(8,145,145,0.18)] transition duration-300;
+    backdrop-filter: blur(2px);
+}
+
+.kiber-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 42px rgba(8, 145, 145, 0.22);
+}
+
+.kiber-input {
+    @apply w-full rounded-2xl border border-[#0ea5a4]/35 bg-white px-3 py-2.5 text-[#0b3f54] placeholder:text-[#0b3f54]/55 focus:border-[#0ea5a4] focus:outline-none focus:ring-2 focus:ring-[#19c4c0]/35;
+}
+
+.kiber-btn {
+    @apply inline-flex items-center justify-center rounded-full bg-[#f4cf13] px-5 py-2.5 font-black text-[#0f172a] shadow-[0_8px_20px_rgba(244,207,19,0.4)] transition hover:bg-yellow-300;
+}
+
+.kiber-btn-ghost {
+    @apply inline-flex items-center justify-center rounded-full border border-[#0ea5a4]/45 bg-white/90 px-4 py-2 text-sm font-semibold text-[#0b3f54] transition hover:border-[#0ea5a4] hover:bg-[#dff9f8];
+}
+
+.kiber-sidebar {
+    @apply hidden w-72 shrink-0 border-r border-[#0ea5a4]/35 bg-[#19c4c0] p-5 text-white shadow-[0_0_40px_rgba(0,122,122,0.25)] lg:block;
+}
+
+.kiber-burger {
+    @apply inline-flex h-10 w-10 shrink-0 flex-col items-center justify-center gap-1.5 rounded-2xl border border-[#0ea5a4]/45 bg-white transition hover:border-[#0ea5a4];
+}
+
+.kiber-burger span {
+    @apply block h-0.5 w-5 rounded-full bg-slate-700;
+}
+
+.kiber-mobile-backdrop {
+    @apply pointer-events-none fixed inset-0 z-40 bg-[#0b3f54]/45 opacity-0 transition;
+}
+
+.kiber-mobile-drawer {
+    @apply pointer-events-none fixed left-0 top-0 z-50 h-screen w-[86vw] max-w-[22rem] -translate-x-full border-r border-[#0ea5a4]/35 bg-[#19c4c0] p-5 opacity-0 shadow-2xl shadow-cyan-900/35 transition;
+}
+
+body.mobile-nav-open .kiber-mobile-backdrop {
+    @apply pointer-events-auto opacity-100;
+}
+
+body.mobile-nav-open .kiber-mobile-drawer {
+    @apply pointer-events-auto translate-x-0 opacity-100;
+}
+
+.kiber-nav-link {
+    @apply flex items-center gap-3 rounded-2xl px-3 py-2 text-sm font-semibold text-white/95 transition hover:bg-white/24 hover:text-white;
+}
+
+.kiber-nav-link-active {
+    @apply bg-[#f4cf13] text-slate-900 ring-1 ring-yellow-200;
+}
+
+.kiber-nav-icon {
+    @apply inline-flex h-6 w-6 items-center justify-center rounded-md border border-white/35 bg-white/10 text-[10px] font-black text-white;
+}
+
+.kiber-pill {
+    @apply rounded-full border border-[#0ea5a4]/35 bg-[#dff9f8] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#0b5d67];
+}
+
+.kiber-grid-bg {
+    background-image:
+        linear-gradient(rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+    background-size: 44px 44px;
+}
+
+.kiber-grid-fade {
+    mask-image: radial-gradient(ellipse at top, black 0%, transparent 80%);
+}
+
+.kiber-filter-bar {
+    @apply flex flex-wrap items-center gap-2 rounded-2xl border border-[#0ea5a4]/30 bg-[#ebfffe]/90 px-3 py-2;
+}
+
+.kiber-filter-input {
+    @apply min-w-0 flex-1 rounded-2xl border border-[#0ea5a4]/35 bg-white px-3 py-2 text-sm text-[#0b3f54] placeholder:text-[#0b3f54]/55 focus:border-[#0ea5a4] focus:outline-none focus:ring-2 focus:ring-[#19c4c0]/35;
+}
+
+.kiber-inset-card {
+    @apply rounded-2xl border border-[#0ea5a4]/25 bg-[#f3fffe] text-[#0b3f54];
+}
+
+.kiber-smart-search {
+    @apply relative w-full max-w-3xl;
+}
+
+.kiber-smart-search-results {
+    @apply absolute z-30 mt-2 max-h-72 w-full overflow-y-auto rounded-2xl border border-[#0ea5a4]/25 bg-white shadow-xl;
+}
+
+.kiber-smart-search-item {
+    @apply block w-full border-b border-[#0ea5a4]/15 px-3 py-2 text-left text-sm text-[#0b3f54] hover:bg-[#e8fffd];
+}
+
+.kiber-pagination {
+    @apply flex items-center justify-between gap-3 rounded-2xl border border-[#0ea5a4]/25 bg-[#f3fffe] px-3 py-2;
+}
+
+.kiber-doodle {
+    position: fixed;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.16;
+    filter: blur(0.2px);
+}
+
+.kiber-doodle-a {
+    top: 8%;
+    right: 4%;
+    width: 220px;
+    height: 220px;
+    border-radius: 999px;
+    background: radial-gradient(circle, #2dd4bf 0%, transparent 70%);
+}
+
+.kiber-doodle-b {
+    bottom: 12%;
+    left: 2%;
+    width: 260px;
+    height: 260px;
+    border-radius: 42% 58% 58% 42%;
+    background: radial-gradient(circle, #22d3ee 0%, transparent 68%);
+}
+
+.kiber-doodle-c {
+    top: 34%;
+    left: 46%;
+    width: 120px;
+    height: 120px;
+    border: 8px dashed #14b8a6;
+    border-radius: 999px;
+}
+
+.kiber-roulette {
+    @apply flex gap-4 overflow-x-auto pb-3;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+}
+
+.kiber-roulette.is-dragging {
+    cursor: grabbing;
+}
+
+.kiber-roulette-card {
+    @apply relative min-h-56 min-w-[280px] rounded-2xl border border-slate-200 p-5 shadow-[0_8px_30px_rgba(15,23,42,0.08)] md:min-w-[340px];
+    @apply bg-gradient-to-br from-sky-200 via-cyan-100 to-white;
+    scroll-snap-align: start;
+    transform: perspective(900px) rotateY(-6deg);
+}
+
+.kiber-roulette-title {
+    @apply mt-2 text-xl font-black text-slate-900;
+}
+
+.kiber-roulette-text {
+    @apply mt-3 text-sm text-slate-700;
+}
+
+.kiber-roulette-badge {
+    @apply text-xs uppercase tracking-[0.24em] text-slate-700;
+}
+
+.kiber-chip {
+    @apply rounded-full border border-slate-300 bg-white px-2.5 py-1 font-semibold text-slate-700;
+}
+
+.kiber-glass-card {
+    background: linear-gradient(135deg, rgba(25, 196, 192, 0.12), rgba(244, 207, 19, 0.12), rgba(255, 255, 255, 0.96));
+    border-color: rgba(14, 165, 164, 0.35);
+    backdrop-filter: blur(4px);
+}
+
+.kiber-chat-shell {
+    background:
+        radial-gradient(circle at top right, rgba(25, 196, 192, 0.2), transparent 45%),
+        radial-gradient(circle at bottom left, rgba(244, 207, 19, 0.16), transparent 45%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(238, 255, 252, 0.92));
+}
+
+.kiber-animated-badge {
+    animation: kiberPulse 2.6s ease-in-out infinite;
+}
+
+@keyframes kiberPulse {
+    0%,
+    100% {
+        transform: translateY(0);
+        box-shadow: 0 0 0 rgba(45, 212, 191, 0.2);
+    }
+    50% {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(45, 212, 191, 0.25);
+    }
+}
+
+.kiber-hero-main {
+    @apply rounded-[2rem] bg-[#19c4c0] p-6 sm:p-10 shadow-[0_22px_54px_rgba(9,152,149,0.32)];
+}
+
+.kiber-hero-copy {
+    @apply flex flex-col justify-center;
+}
+
+.kiber-hero-image-wrap {
+    @apply overflow-hidden rounded-[2rem] border-4 border-white/35 shadow-2xl;
+}
+
+.kiber-yellow-btn {
+    @apply rounded-full bg-[#f4cf13] px-7 py-3 text-sm font-black text-slate-900 transition hover:bg-yellow-300;
+}
+
+.kiber-gray-section {
+    @apply rounded-[2rem] bg-[#e7e7e7] p-6 sm:p-8;
+}
+
+.kiber-yellow-section {
+    @apply rounded-[2rem] bg-[#f3cf12] p-6 sm:p-8;
+}
+
+.kiber-turquoise-section {
+    @apply rounded-[2rem] bg-[#19c4c0] p-6 sm:p-8;
+}
+
+.kiber-direction-card {
+    @apply rounded-[1.75rem] border border-slate-300 bg-[#e6e6e6] p-5 shadow-md;
+}
+
+.kiber-direction-badge {
+    @apply inline-flex rounded-full border border-slate-500 bg-white px-4 py-1 text-xs font-semibold text-slate-700;
+}
+
+.kiber-module-card {
+    @apply min-w-[280px] rounded-[1.75rem] border border-slate-300 bg-white p-4 shadow-md md:min-w-[320px];
+    scroll-snap-align: start;
+}
+
+.kiber-toast-host {
+    @apply pointer-events-none fixed bottom-4 right-4 z-[120] flex max-w-sm flex-col gap-2;
+}
+
+.kiber-toast {
+    @apply pointer-events-auto translate-y-2 opacity-0 shadow-lg transition duration-200;
+    @apply rounded-xl border px-4 py-3 text-sm font-medium;
+}
+
+.kiber-toast--visible {
+    @apply translate-y-0 opacity-100;
+}
+
+.kiber-toast--success {
+    @apply border-emerald-200 bg-emerald-50 text-emerald-900;
+}
+
+.kiber-toast--error {
+    @apply border-rose-200 bg-rose-50 text-rose-900;
+}
+
+[data-manager-child-select].is-selected {
+    @apply border-teal-400 ring-2 ring-teal-200;
+}

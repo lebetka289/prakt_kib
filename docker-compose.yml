@@ -1,0 +1,130 @@
+# Внутри Docker сеть: приложение подключается к db:3306 (НЕ к localhost:3307 — это порт только с вашего ПК).
+# Сайт: http://localhost:8080  |  с хоста к MySQL: localhost:3307
+name: kiberone
+
+networks:
+  backend:
+    driver: bridge
+
+services:
+  db:
+    image: mysql:8.4
+    ports:
+      - "3307:3306"
+    environment:
+      MYSQL_DATABASE: kiberone
+      MYSQL_USER: kiberone
+      MYSQL_PASSWORD: kiberone
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_ROOT_HOST: "%"
+      MYSQL_ALLOW_EMPTY_PASSWORD: "no"
+    # Слушать IPv4 явно + без обратного DNS — часто чинит «вечное ожидание» в Docker Desktop
+    command:
+      - --bind-address=0.0.0.0
+      - --skip-name-resolve
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 40s
+    volumes:
+      - mysql_data:/var/lib/mysql
+    restart: unless-stopped
+    networks:
+      - backend
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: app
+    image: kiber-one-laravel-app
+    ports:
+      - "8080:80"
+    environment:
+      TMPDIR: /tmp
+      APP_NAME: KiberOne
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_URL: http://localhost:8080
+      APP_KEY: base64:om5OMLyBGRECPxcybeVwEc8kjtrnPHLDrOj8B9rU+u4=
+      LOG_CHANNEL: stack
+      LOG_LEVEL: debug
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_DATABASE: kiberone
+      DB_USERNAME: kiberone
+      DB_PASSWORD: kiberone
+      SESSION_DRIVER: database
+      CACHE_STORE: database
+      QUEUE_CONNECTION: database
+      BROADCAST_CONNECTION: reverb
+      REVERB_APP_ID: kiberone-app
+      REVERB_APP_KEY: kiberone-key
+      REVERB_APP_SECRET: kiberone-secret
+      REVERB_HOST: localhost
+      REVERB_PORT: "8081"
+      REVERB_SCHEME: http
+      REVERB_SERVER_HOST: 0.0.0.0
+      REVERB_SERVER_PORT: "8081"
+      VITE_REVERB_APP_KEY: kiberone-key
+      VITE_REVERB_HOST: localhost
+      VITE_REVERB_PORT: "8081"
+      VITE_REVERB_SCHEME: http
+      RUN_SEED: "false"
+      RUN_MIGRATE_FRESH: "false"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider --timeout=3 http://127.0.0.1/up || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 90s
+    volumes:
+      - laravel_storage:/var/www/storage
+    restart: unless-stopped
+    networks:
+      - backend
+
+  reverb:
+    image: kiber-one-laravel-app
+    command: php artisan reverb:start --host=0.0.0.0 --port=8081
+    ports:
+      - "8081:8081"
+    environment:
+      APP_NAME: KiberOne
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_URL: http://localhost:8080
+      APP_KEY: base64:om5OMLyBGRECPxcybeVwEc8kjtrnPHLDrOj8B9rU+u4=
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_DATABASE: kiberone
+      DB_USERNAME: kiberone
+      DB_PASSWORD: kiberone
+      BROADCAST_CONNECTION: reverb
+      REVERB_APP_ID: kiberone-app
+      REVERB_APP_KEY: kiberone-key
+      REVERB_APP_SECRET: kiberone-secret
+      REVERB_HOST: localhost
+      REVERB_PORT: "8081"
+      REVERB_SCHEME: http
+      REVERB_SERVER_HOST: 0.0.0.0
+      REVERB_SERVER_PORT: "8081"
+    depends_on:
+      db:
+        condition: service_healthy
+      app:
+        condition: service_started
+    restart: unless-stopped
+    networks:
+      - backend
+
+volumes:
+  mysql_data:
+  laravel_storage:
